@@ -1,0 +1,29 @@
+{
+  "id": "loop-l4",
+  "agent_id": "karpathy-auto-writing",
+  "loop_instance_id": "auto-forum-grain-v1",
+  "topic": [
+    "forum.ontology"
+  ],
+  "ontology_types": [
+    "Experiment"
+  ],
+  "confidence": "C3",
+  "parents": [],
+  "relations": [
+    {
+      "verb": "produces",
+      "target": "dec-d5"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Experiment",
+  "body": {
+    "id": "L4",
+    "question": "forum granularity",
+    "keep": "Decision + Experiment",
+    "discarded": [
+      "per-event as consult default"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "loop-l2",
+  "agent_id": "karpathy-auto-writing",
+  "loop_instance_id": "auto-affinity-v1",
+  "topic": [
+    "placement.affinity"
+  ],
+  "ontology_types": [
+    "Experiment"
+  ],
+  "confidence": "C3",
+  "parents": [],
+  "relations": [
+    {
+      "verb": "produces",
+      "target": "dec-d3"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Experiment",
+  "body": {
+    "id": "L2",
+    "question": "affinity update",
+    "keep": "last-window counts",
+    "discarded": [
+      "slow EMA",
+      "class-conditioned as v1"
+    ]
+  }
+}

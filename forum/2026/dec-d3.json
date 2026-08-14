@@ -1,0 +1,33 @@
+{
+  "id": "dec-d3",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "placement.affinity"
+  ],
+  "ontology_types": [
+    "Decision"
+  ],
+  "confidence": "C3",
+  "parents": [
+    "loop-l2"
+  ],
+  "relations": [
+    {
+      "verb": "consumes",
+      "target": "loop-l2"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Decision",
+  "body": {
+    "id": "D3",
+    "statement": "Last-window affinity (2048 tokens). GreedyCut-KL when sharding is required. Do not shard a fitting q2.",
+    "rejects": [
+      "slow EMA as default",
+      "class-conditioned v1 API",
+      "static 50/50 as the last word"
+    ],
+    "risk": "real Flash routing may differ from Zipf-40; \u03bb=0.7 is C1"
+  }
+}

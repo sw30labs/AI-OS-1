@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sw30labs/AI-OS-1/schemas/session-slice-assembly.schema.json",
+  "title": "ProcessModel",
+  "description": "Session, Slice, and Assembly as specified in PAPER.md §6.1",
+  "$defs": {
+    "Session": {
+      "type": "object",
+      "required": [
+        "id", "quality", "phase", "ctx_now", "ctx_limit",
+        "predicted_gen_p50", "predicted_gen_p95", "kv_bytes_now",
+        "color", "assembly_id", "decode_home"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "quality": { "enum": ["byte_identical", "tp_numeric", "dspark_ok"] },
+        "phase": { "enum": ["prefill", "decode", "speculate_verify"] },
+        "ctx_now": { "type": "integer", "minimum": 0 },
+        "ctx_limit": { "type": "integer", "minimum": 0 },
+        "predicted_gen_p50": { "type": "integer", "minimum": 0 },
+        "predicted_gen_p95": { "type": "integer", "minimum": 0 },
+        "kv_bytes_now": { "type": "integer", "minimum": 0 },
+        "color": { "type": "integer", "minimum": 0 },
+        "assembly_id": { "type": "string" },
+        "decode_home": { "type": "string" }
+      }
+    },
+    "Slice": {
+      "type": "object",
+      "required": ["id", "node", "layers", "experts", "role", "resident_bytes"],
+      "properties": {
+        "id": { "type": "string" },
+        "node": { "type": "string" },
+        "layers": {},
+        "experts": {},
+        "role": {
+          "enum": ["coordinator", "worker", "tp_rank0", "tp_rank1", "single"]
+        },
+        "resident_bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Assembly": {
+      "type": "object",
+      "required": ["id", "kind", "slices", "model", "dspark"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["single", "pp_tcp", "tp_rdma", "tp_tcp"] },
+        "slices": { "type": "array", "items": { "type": "string" } },
+        "model": {
+          "enum": ["flash-q2", "flash-q2q4", "flash-q4", "flash-mxfp4", "pro-q2"]
+        },
+        "dspark": { "type": "boolean" }
+      }
+    }
+  }
+}

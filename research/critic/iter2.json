@@ -1,0 +1,44 @@
+{
+  "workitem_id": "ALL",
+  "iteration": 2,
+  "scores": {
+    "problem_precision": {
+      "value": 5,
+      "evidence": "§2 falsifiable problem plus two counter-experiments (force PP-decode on fitting q2; stream a 32 GB hot-set). Thesis still names hop tax and cold-expert traffic as the bounds."
+    },
+    "architectural_specificity": {
+      "value": 5,
+      "evidence": "§5.1–5.3 three mermaid diagrams. §6.1 Session/Slice/Assembly fields. §6.3 adapter hook/refuse. §7.1 AffinityGraph. §9.1 BudgetVector. §10.3 ForumPost now includes relations[] and EvidenceBody.verb."
+    },
+    "scheduling_novelty": {
+      "value": 5,
+      "evidence": "§7.1–7.5 graph, last-window, GreedyCut-KL, N=2 and N=4, when not to shard/pin/refuse. Jaccard watchdog and RIL now share 0.5. §9.1 t_hop_ms and t_miss_ms."
+    },
+    "loop_fabric_coherence": {
+      "value": 5,
+      "evidence": "§10.1 rubric. §10.2 two-tier ontology. §10.3 ForumPost.relations[] required for Evidence; EvidenceBody.verb in {supports,contradicts,refines}; best_claim lists contradicts children. §10.4–10.6 Ralph, auto-research, third Loop."
+    },
+    "evidence_proximity": {
+      "value": 5,
+      "evidence": "§7.4 gather arithmetic shown: 4000/13.84 ≈ 289 s vs 4000/11.16 ≈ 358 s. §4.2 TP hops 13.4 t/s at 0.45 ms and 10.2 t/s at 1.0 ms, hops UNVERIFIED. KV/NVMe/CX7 payload marked UNVERIFIED C2. §11.2 ds4-eval cites README Capability Evaluation table (q1 2048 / q2 438 / q3 666 / q4 2048). New mechanisms C2/C3. §15.5 dead ends."
+    },
+    "implementability_on_spark": {
+      "value": 5,
+      "evidence": "§2.2 q2 / q2-q4 / q4 working-set walk; two 256k q2-q4 on one replica now 92+16+3.5+3.5=115 GB fits, two 1M 135 GB does not. Unified memory contention. CX7 ≠ C2C. Decode hop tax. Mac isolated. No --cuda-tensor-parallel."
+    }
+  },
+  "defects": [
+    {
+      "id": "D-008",
+      "dim": "evidence_proximity",
+      "severity": "low",
+      "description": "Two different UNVERIFIED CX7 payload-efficiency priors coexist. §3.3 uses 16 GB/s (0.64 of 25 GB/s) for 56 ms / 0.86 s gathers. §7.4 uses 0.7 of 25 GB/s (17.5 GB/s) for 156 ms on 2.73 GB. Direction of gather-vs-tax is unchanged. Pick one named constant.",
+      "repro": "§3.3 Disaggregated prefill and decode; §7.4 N=2 q2 200k gather. Closed in paper after this critic by unifying both sites to 16 GB/s (2.73/16 ≈ 171 ms)."
+    }
+  ],
+  "verdict": "PASS",
+  "delta_vs_prior": {
+    "resolved": ["D-001", "D-002", "D-003", "D-004", "D-005", "D-006", "D-007"],
+    "regressed": []
+  }
+}

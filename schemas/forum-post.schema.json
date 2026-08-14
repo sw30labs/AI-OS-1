@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sw30labs/AI-OS-1/schemas/forum-post.schema.json",
+  "title": "ForumPost",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "agent_id",
+    "loop_instance_id",
+    "topic",
+    "ontology_types",
+    "confidence",
+    "parents",
+    "relations",
+    "produced_at",
+    "body_type",
+    "body"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "loop_instance_id": { "type": ["string", "null"] },
+    "topic": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "ontology_types": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": { "enum": ["C1", "C2", "C3", "C4", "C5"] },
+    "parents": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["verb", "target"],
+        "properties": {
+          "verb": {
+            "enum": [
+              "proposes",
+              "tests",
+              "supports",
+              "contradicts",
+              "refines",
+              "supersedes",
+              "subscribes_to",
+              "publishes_to",
+              "ratifies",
+              "challenges",
+              "owns",
+              "consumes",
+              "produces"
+            ]
+          },
+          "target": { "type": "string" }
+        }
+      }
+    },
+    "produced_at": { "type": "string", "format": "date-time" },
+    "body_type": {
+      "enum": [
+        "Hypothesis",
+        "Experiment",
+        "Observation",
+        "Evidence",
+        "Claim",
+        "Decision",
+        "Challenge",
+        "OpenQuestion",
+        "Artifact"
+      ]
+    },
+    "body": { "type": "object" }
+  }
+}

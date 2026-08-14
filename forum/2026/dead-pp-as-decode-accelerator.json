@@ -1,0 +1,28 @@
+{
+  "id": "dead-pp-as-decode-accelerator",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "placement.family",
+    "sched.budget.decode"
+  ],
+  "ontology_types": [
+    "Claim"
+  ],
+  "confidence": "C4",
+  "parents": [
+    "claim-donotppdecode"
+  ],
+  "relations": [
+    {
+      "verb": "contradicts",
+      "target": "slogan-pp-speeds-decode"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Claim",
+  "body": {
+    "kind": "dead_end",
+    "statement": "Treating PP as a decode accelerator because prefill scales. Contradicted by DwarfStar's own Mac TB5 table (decode -19.4%). Do not rerun."
+  }
+}

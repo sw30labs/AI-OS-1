@@ -1,0 +1,86 @@
+{
+  "workitem_id": "ALL",
+  "iteration": 1,
+  "scores": {
+    "problem_precision": {
+      "value": 5,
+      "evidence": "§2 The systems problem, falsifiable: 'An OS that can see phase, layer kind, and expert ids can keep Flash q2 decode on one Spark... refuse a Session whose predicted expert-cache miss rate or CX7 hop tax would put decode below the single-box q2 baseline. A counter-experiment is: force PP-decode on a q2 model that fits, and show that Keel still prefers it.'"
+    },
+    "architectural_specificity": {
+      "value": 5,
+      "evidence": "§5.1–5.3 three real mermaid diagrams (context, control/data, fabric). §6.1 typed Session/Slice/Assembly fields. §6.3 adapter hook table plus refuse table ('Invent a new PP protocol', '--cuda-tensor-parallel on Spark'). §7.1 AffinityGraph fields. §9.1 BudgetVector fields. §10.3 ForumPost fields. Engineer can stub adapter.dwarfstar.v0."
+    },
+    "scheduling_novelty": {
+      "value": 5,
+      "evidence": "§7.1 vertices VExpert/VLayer/VClass/VNode/VLink; v1 edges coact, membership, traffic. §7.2 last-window update + hash-layer cold start. §7.3 named GreedyCut-KL with O(E+P·S). §7.4 N=2 q2/q4 and N=4 replica/TP-pair examples. When not to shard / pin / refuse. §9.1 t_hop_ms + t_miss_ms. Non-obvious: do not TP q2 over TCP; gather after PP prefill; N is replica groups not Wide-EP."
+    },
+    "loop_fabric_coherence": {
+      "value": 5,
+      "evidence": "§10.1 closed C1–C5 rubric. §10.2 Tier 0 types + closed verbs + governance ratify. §10.3 one ForumPost schema; scheduler/placement/RIL subscribe, consume only PolicySnapshot. §10.4–10.5 Ralph and AutoResearch contracts. §10.6 third Loop is a record that subscribes_to a Topic it did not author. §10.5 prune beam|successive_halving|greedy_rebase, 'no Cartesian product'."
+    },
+    "evidence_proximity": {
+      "value": 4,
+      "evidence": "§2.2 fact table cites NVIDIA / arXiv:2606.19348 / DwarfStar README; KV 3.5 GB/256k, NVMe 3.5 GB/s, 8 ms hop, 0.03 ms RDMA marked UNVERIFIED C2. New mechanisms C2/C3. §15.5 dead ends listed. Not a 5: §7.4 '4k tokens at a 19% PP tax versus 14 t/s is about 55 s versus 46 s' is neither sourced nor UNVERIFIED (4000/14 ≈ 286 s)."
+    },
+    "implementability_on_spark": {
+      "value": 5,
+      "evidence": "§2.2 working-set walk for q2 80.8 / q2-q4 ~92 / q4 153.3 plus KV at 2k/64k/256k/1M. Unified memory: 'A Ralph worker that wires 8 GB of activations next to a 110 GB 1M Session is an isolation bug.' CX7 vs on-die C2C stated twice (§2.2, §5.1). Decode hop tax in t_decode_ms and DoNotPPDecode. Mac Studio isolated (§7.4, D9). Spark must not use --cuda-tensor-parallel (P2, adapter refuse)."
+    }
+  },
+  "defects": [
+    {
+      "id": "D-001",
+      "dim": "evidence_proximity",
+      "severity": "high",
+      "description": "Worked gather example states remaining decode of 4k tokens at a 19% PP tax versus 14 t/s is about 55 s versus 46 s. At the cited 14 t/s, 4000 tokens is about 286 s single-box and about 355 s with a 19.4% tax. 46 s would be about 87 t/s. Number is not cited, not from the fact pack, and not marked UNVERIFIED. Qualitative 'Gather wins' (156 ms vs tens of seconds of remaining tax) still holds, but the published times are invented.",
+      "repro": "§7.4 Worked examples, N=2 Flash q2 200k prefill paragraph"
+    },
+    {
+      "id": "D-002",
+      "dim": "evidence_proximity",
+      "severity": "med",
+      "description": "TP hop model: 'At 0.45 ms per layer, 43 layers add 19 ms and TP loses to single-box. At 1.0 ms it falls to about 13 t/s from 18.' 18 t/s is 55.6 ms; +19 ms is 13.3 t/s (the 0.45 ms case). At 1.0 ms × 43 the result is about 10 t/s, not 13. C3 claim with a misattributed number.",
+      "repro": "§4.2 TP the experts 50/50, item 3"
+    },
+    {
+      "id": "D-003",
+      "dim": "evidence_proximity",
+      "severity": "med",
+      "description": "70% CX7 gather efficiency is used to produce 50 ms (64k) and 156 ms (200k) as if measured. Not in the fact pack, not marked UNVERIFIED. Same 0.7 factor reappears in §7.4 (0.7×25 GB/s).",
+      "repro": "§3.3 Disaggregated prefill and decode; §7.4 gather arithmetic"
+    },
+    {
+      "id": "D-004",
+      "dim": "implementability_on_spark",
+      "severity": "med",
+      "description": "Working-set table says q2-q4 'Two 256k Sessions are not' fitting. §9.3 shared-resident accounting (q2 1M at 110.5 GB plus a second 64k KV of 0.90 GB still fits) would put two q2-q4 256k Sessions at about 111.5+3.5=115 GB, which fits. Capacity claim is internally inconsistent unless two full model copies are assumed, and that assumption is not stated in the table.",
+      "repro": "§2.2 working-set walk vs §9.3 Worked refuse"
+    },
+    {
+      "id": "D-005",
+      "dim": "loop_fabric_coherence",
+      "severity": "low",
+      "description": "§10.2 closes relation verbs (supports, contradicts, refines, supersedes, ...). ForumPost only has parents[] and body: object. An Evidence post cannot distinguish supports from contradicts without an unspecified body field. Consult queries (has_tried, best_claim) do not take a verb.",
+      "repro": "§10.2 Two-tier ontology; §10.3 Forum schema"
+    },
+    {
+      "id": "D-006",
+      "dim": "evidence_proximity",
+      "severity": "low",
+      "description": "`ds4-eval` q1–q4 token-count gate is given as a 'documented 2048/438/666/2048 split' with no README/QA citation and not in the fact pack. Treat as C2 or mark UNVERIFIED.",
+      "repro": "§11.2 Quality, separate"
+    },
+    {
+      "id": "D-007",
+      "dim": "scheduling_novelty",
+      "severity": "low",
+      "description": "Hot-set Jaccard trigger is 0.5 in placement (§7.4 watchdog) and 0.6 in the RIL note (§8 'below 0.6'). Two thresholds, no rule which one the scheduler consumes.",
+      "repro": "§7.4 N=2 q2 placement; §8 Typed implications"
+    }
+  ],
+  "verdict": "FAIL",
+  "delta_vs_prior": {
+    "resolved": [],
+    "regressed": []
+  }
+}

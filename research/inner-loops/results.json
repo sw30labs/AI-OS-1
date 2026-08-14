@@ -1,0 +1,12 @@
+{
+  "active_gb_per_token": 8.314,
+  "roofline_tps": 32.83,
+  "util_2k": 0.55,
+  "bytes_expert_mb": 7.004,
+  "keepers": {
+    "placement": "phase-split hybrid: q2 single-box decode, optional PP-prefill+gather; q4 TP pair; never PP-decode when model fits",
+    "affinity": "EMA default; class-conditioned as extension",
+    "admit": "phase-split + p50 decode reservation floor",
+    "forum": "Decision+Experiment grain; Observations roll up"
+  }
+}

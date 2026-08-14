@@ -1,0 +1,27 @@
+{
+  "id": "claim-donotppdecode",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "sched.budget.decode",
+    "placement.family"
+  ],
+  "ontology_types": [
+    "Claim"
+  ],
+  "confidence": "C3",
+  "parents": [],
+  "relations": [
+    {
+      "verb": "proposes",
+      "target": "dec-d2"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Claim",
+  "body": {
+    "name": "DoNotPPDecode",
+    "statement": "Do not pipeline-parallel decode a Flash q2 model that already fits on one Spark. PP is a capacity and long-prefill tool. Decode pays a hop tax for no capacity gain.",
+    "risk": "C2 on Spark until Phase-0 measures the CX7 hop; C4 analog is DwarfStar Mac TB5 -19.4%."
+  }
+}

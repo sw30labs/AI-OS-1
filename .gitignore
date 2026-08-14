@@ -1,0 +1,21 @@
+# Local editor and OS junk
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# Python leftovers if a later lab script appears
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large local weights and engine checkouts (never commit GGUFs)
+*.gguf
+*.bin
+third_party/ds4/
+gguf/
+
+# Local forum scratch that has not been promoted
+forum/_scratch/

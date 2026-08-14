@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sw30labs/AI-OS-1/schemas/affinity-graph.schema.json",
+  "title": "AffinityGraph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "window_tokens", "vertices", "edges", "hot_set", "updated_at"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 0 },
+    "window_tokens": { "type": "integer", "minimum": 1 },
+    "vertices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": { "enum": ["expert", "layer", "token_class", "node", "link"] },
+          "layer": { "type": "integer" },
+          "id": { "type": ["integer", "string"] },
+          "index": { "type": "integer" },
+          "attn": { "enum": ["swa", "csa", "hca"] },
+          "mem_bytes": { "type": "integer" },
+          "bw_gbs": { "type": "number" },
+          "a": { "type": "string" },
+          "b": { "type": "string" },
+          "gbs": { "type": "number" },
+          "lat_model": { "enum": ["tcp", "rdma"] }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["src", "dst", "type", "weight"],
+        "properties": {
+          "src": { "type": "string" },
+          "dst": { "type": "string" },
+          "type": { "enum": ["coact", "in", "hop", "class"] },
+          "weight": { "type": "number" }
+        }
+      }
+    },
+    "hot_set": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["layer", "id", "count"],
+        "properties": {
+          "layer": { "type": "integer" },
+          "id": { "type": "integer" },
+          "count": { "type": "integer" }
+        }
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

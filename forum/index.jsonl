@@ -1,0 +1,12 @@
+{"id": "claim-donotppdecode", "body_type": "Claim", "confidence": "C3", "topic": ["sched.budget.decode", "placement.family"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dec-d1", "body_type": "Decision", "confidence": "C4", "topic": ["forum.ontology", "adapter.dwarfstar"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dec-d2", "body_type": "Decision", "confidence": "C3", "topic": ["placement.family", "sched.budget.decode"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dec-d3", "body_type": "Decision", "confidence": "C3", "topic": ["placement.affinity"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dec-d4", "body_type": "Decision", "confidence": "C3", "topic": ["sched.budget.decode", "sched.admit"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dec-d5", "body_type": "Decision", "confidence": "C3", "topic": ["forum.ontology"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dec-d7", "body_type": "Decision", "confidence": "C4", "topic": ["forum.ontology", "sched.policy"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "loop-l1", "body_type": "Experiment", "confidence": "C3", "topic": ["placement.family"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "loop-l2", "body_type": "Experiment", "confidence": "C3", "topic": ["placement.affinity"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "loop-l3", "body_type": "Experiment", "confidence": "C3", "topic": ["sched.admit"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "loop-l4", "body_type": "Experiment", "confidence": "C3", "topic": ["forum.ontology"], "produced_at": "2026-08-14T00:00:00Z"}
+{"id": "dead-pp-as-decode-accelerator", "body_type": "Claim", "confidence": "C4", "topic": ["placement.family", "sched.budget.decode"], "produced_at": "2026-08-14T00:00:00Z"}

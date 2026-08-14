@@ -1,0 +1,237 @@
+[
+  {
+    "id": "W1",
+    "name": "Problem, non-problem, fact table, threat model, threats to the obvious design",
+    "sections_owned": [
+      "2. Problem statement",
+      "2.1 What is not the problem",
+      "2.2 Substrate fact table",
+      "2.3 Threat model",
+      "4. Threats to the obvious design"
+    ],
+    "interfaces_consumed": [
+      "confidence.rubric.v0",
+      "forum.post.v0"
+    ],
+    "interfaces_produced": [
+      "claim.problem.statement",
+      "claim.nonproblem.set",
+      "artifact.fact_table.substrate",
+      "claim.threats.obvious_pp_tp"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W2",
+    "name": "Related work and literature review",
+    "sections_owned": [
+      "3. Related work"
+    ],
+    "interfaces_consumed": [
+      "confidence.rubric.v0",
+      "claim.problem.statement"
+    ],
+    "interfaces_produced": [
+      "artifact.related_work.map",
+      "claim.related.wrong_abstraction"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W3",
+    "name": "Architecture and mermaid diagrams",
+    "sections_owned": [
+      "5. Architecture",
+      "5.1 System context",
+      "5.2 Control and data planes",
+      "5.3 Research fabric",
+      "5.4 Why this is an OS"
+    ],
+    "interfaces_consumed": [
+      "forum.post.v0",
+      "ontology.core.v0",
+      "budget.vector.v0",
+      "affinity.graph.v0",
+      "adapter.dwarfstar.v0"
+    ],
+    "interfaces_produced": [
+      "artifact.diagram.context",
+      "artifact.diagram.planes",
+      "artifact.diagram.fabric",
+      "claim.os.process_model"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W4",
+    "name": "Runtime design and DwarfStar adapter",
+    "sections_owned": [
+      "6. Runtime design",
+      "6.1 Control plane",
+      "6.2 Data plane",
+      "6.3 DwarfStar adapter",
+      "6.4 Failure and recovery"
+    ],
+    "interfaces_consumed": [
+      "claim.os.process_model",
+      "budget.vector.v0",
+      "affinity.graph.v0"
+    ],
+    "interfaces_produced": [
+      "adapter.dwarfstar.v0",
+      "api.runtime.session",
+      "api.runtime.slice"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W5",
+    "name": "Expert placement engine and affinity graphs",
+    "sections_owned": [
+      "7. Expert placement engine",
+      "7.1 Affinity graph",
+      "7.2 Update rule and cold start",
+      "7.3 Placement algorithm",
+      "7.4 Worked examples (N=2 and N>=2)",
+      "7.5 Stability"
+    ],
+    "interfaces_consumed": [
+      "adapter.dwarfstar.v0",
+      "confidence.rubric.v0"
+    ],
+    "interfaces_produced": [
+      "affinity.graph.v0",
+      "api.placement.plan",
+      "decision.I1.placement_family",
+      "decision.I2.affinity_update"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W6",
+    "name": "Resource intelligence layer",
+    "sections_owned": [
+      "8. Resource intelligence layer"
+    ],
+    "interfaces_consumed": [
+      "forum.post.v0",
+      "ontology.core.v0",
+      "adapter.dwarfstar.v0"
+    ],
+    "interfaces_produced": [
+      "api.ril.observation",
+      "topic.resource.obs"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W7",
+    "name": "Predictive scheduler and admission",
+    "sections_owned": [
+      "9. Predictive scheduler and predictive budgeting",
+      "9.1 Budget vector",
+      "9.2 Predictors versus meters",
+      "9.3 Admission rule",
+      "9.4 Misprediction: preemption and KV offload"
+    ],
+    "interfaces_consumed": [
+      "affinity.graph.v0",
+      "api.ril.observation",
+      "adapter.dwarfstar.v0",
+      "claim.os.process_model"
+    ],
+    "interfaces_produced": [
+      "budget.vector.v0",
+      "api.sched.admit",
+      "decision.I3.admit_policy"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W8",
+    "name": "Research OS: forum, ontology, loops, confidence",
+    "sections_owned": [
+      "10. Meta-loop: research fabric",
+      "10.1 Shared confidence rubric",
+      "10.2 Two-tier ontology and governance",
+      "10.3 Forum schema and perimeter",
+      "10.4 Ralph contract",
+      "10.5 Karpathy-style auto-research contract",
+      "10.6 Adding a third loop type",
+      "10.7 Plane separation"
+    ],
+    "interfaces_consumed": [
+      "decision.I1.placement_family",
+      "decision.I2.affinity_update",
+      "decision.I3.admit_policy"
+    ],
+    "interfaces_produced": [
+      "forum.post.v0",
+      "ontology.core.v0",
+      "confidence.rubric.v0",
+      "api.loop.contract",
+      "decision.I4.forum_grain"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W9",
+    "name": "Benchmarking and evaluation plan",
+    "sections_owned": [
+      "11. Benchmarking and evaluation plan"
+    ],
+    "interfaces_consumed": [
+      "budget.vector.v0",
+      "adapter.dwarfstar.v0",
+      "claim.problem.statement"
+    ],
+    "interfaces_produced": [
+      "artifact.eval.plan",
+      "metric.do_no_harm.gate"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W10",
+    "name": "Integration: abstract, program, decisions, questions, glossary",
+    "sections_owned": [
+      "0. Title and metadata",
+      "1. Abstract",
+      "12. Research program and phased lab plan",
+      "13. Key Decisions",
+      "14. Open Questions",
+      "16. Glossary"
+    ],
+    "interfaces_consumed": [
+      "claim.problem.statement",
+      "decision.I1.placement_family",
+      "decision.I2.affinity_update",
+      "decision.I3.admit_policy",
+      "decision.I4.forum_grain",
+      "artifact.eval.plan",
+      "metric.do_no_harm.gate"
+    ],
+    "interfaces_produced": [
+      "artifact.paper.abstract",
+      "artifact.decision.log",
+      "artifact.open_questions"
+    ],
+    "rubric_id": "paper"
+  },
+  {
+    "id": "W11",
+    "name": "Research ledger appendix",
+    "sections_owned": [
+      "15. Appendix: research ledger, workitems, writing-process hypotheses"
+    ],
+    "interfaces_consumed": [
+      "CHANGE_REQUEST.*",
+      "ledger.entry.*"
+    ],
+    "interfaces_produced": [
+      "artifact.ledger.v0",
+      "artifact.workitems.json"
+    ],
+    "rubric_id": "paper"
+  }
+]

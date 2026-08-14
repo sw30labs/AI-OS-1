@@ -1,0 +1,31 @@
+{
+  "id": "dec-d5",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "forum.ontology"
+  ],
+  "ontology_types": [
+    "Decision"
+  ],
+  "confidence": "C3",
+  "parents": [
+    "loop-l4"
+  ],
+  "relations": [
+    {
+      "verb": "consumes",
+      "target": "loop-l4"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Decision",
+  "body": {
+    "id": "D5",
+    "statement": "Forum grain is Decision plus Experiment. Observations roll up.",
+    "rejects": [
+      "per-token posts",
+      "a mutable world state"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dec-d1",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "forum.ontology",
+    "adapter.dwarfstar"
+  ],
+  "ontology_types": [
+    "Decision"
+  ],
+  "confidence": "C4",
+  "parents": [
+    "claim-donotppdecode"
+  ],
+  "relations": [
+    {
+      "verb": "owns",
+      "target": "PAPER.md#13"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Decision",
+  "body": {
+    "id": "D1",
+    "statement": "AI-OS-1 is an OS above DwarfStar, not a fork and not a kube operator.",
+    "rejects": [
+      "vLLM port",
+      "from-scratch engine",
+      "Kubernetes as the scheduler"
+    ],
+    "risk": "expert-id export is C2 (CR-1)"
+  }
+}

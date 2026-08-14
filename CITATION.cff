@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "AI-OS-1: A Model-Aware Distributed Inference OS for Bandwidth-Bound MoE Clusters"
+message: If you use this design, please cite this repository and PAPER.md.
+type: software
+authors:
+  - name: "sw30labs"
+repository-code: "https://github.com/sw30labs/AI-OS-1"
+url: "https://github.com/sw30labs/AI-OS-1"
+license: Apache-2.0
+date-released: "2026-08-14"
+abstract: >-
+  Research design for a model-aware distributed inference OS that sits
+  above DwarfStar and treats MoE routing, KV typed by attention kind,
+  unified-memory pressure, and CX7 hop tax as scheduled resources.
+  First lab: DeepSeek V4 Flash on N ≥ 2 NVIDIA DGX Spark boxes.
+keywords:
+  - inference
+  - mixture-of-experts
+  - DGX-Spark
+  - DwarfStar
+  - DeepSeek-V4-Flash
+  - systems

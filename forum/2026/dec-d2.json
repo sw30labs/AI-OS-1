@@ -1,0 +1,40 @@
+{
+  "id": "dec-d2",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "placement.family",
+    "sched.budget.decode"
+  ],
+  "ontology_types": [
+    "Decision"
+  ],
+  "confidence": "C3",
+  "parents": [
+    "claim-donotppdecode",
+    "loop-l1"
+  ],
+  "relations": [
+    {
+      "verb": "supports",
+      "target": "claim-donotppdecode"
+    },
+    {
+      "verb": "consumes",
+      "target": "loop-l1"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Decision",
+  "body": {
+    "id": "D2",
+    "statement": "Phase-split hybrid placement. q2 decode is single on a decode-home. PP is prefill/capacity. Gather after PP prefill if cheaper than remaining HopTax. q4 is TP if a Spark transport exists, else PP-capacity. N is replica groups or TP-pairs.",
+    "rejects": [
+      "always PP",
+      "always 50/50 TP",
+      "N-wide EP",
+      "standing DistServe-style PD pools as the default"
+    ],
+    "risk": "Spark TCP hop may be far from the 8 ms Mac analog"
+  }
+}

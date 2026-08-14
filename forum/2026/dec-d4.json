@@ -1,0 +1,33 @@
+{
+  "id": "dec-d4",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "sched.budget.decode",
+    "sched.admit"
+  ],
+  "ontology_types": [
+    "Decision"
+  ],
+  "confidence": "C3",
+  "parents": [
+    "loop-l3"
+  ],
+  "relations": [
+    {
+      "verb": "consumes",
+      "target": "loop-l3"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Decision",
+  "body": {
+    "id": "D4",
+    "statement": "Budget vector plus p50 reserve plus p95 hard cap. Phase-split where the reservation lives. No optimism about KV growth.",
+    "rejects": [
+      "scalar peak on all ranks for the whole Session",
+      "current-KV-only admit"
+    ],
+    "risk": "gen_p50 table is a guess until agent traces exist"
+  }
+}

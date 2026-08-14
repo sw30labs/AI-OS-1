@@ -1,0 +1,41 @@
+{
+  "id": "loop-l1",
+  "agent_id": "karpathy-auto-writing",
+  "loop_instance_id": "auto-placement-v1",
+  "topic": [
+    "placement.family"
+  ],
+  "ontology_types": [
+    "Experiment"
+  ],
+  "confidence": "C3",
+  "parents": [],
+  "relations": [
+    {
+      "verb": "produces",
+      "target": "dec-d2"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Experiment",
+  "body": {
+    "id": "L1",
+    "question": "placement family",
+    "space": [
+      "single_q2",
+      "pp2_q2",
+      "tp_q2",
+      "hot32_stream",
+      "pp_prefill_then_gather",
+      "tp_q4"
+    ],
+    "prune": "bandwidth math first",
+    "keep": "phase-split hybrid",
+    "discarded": [
+      "PP-decode of fitting q2",
+      "streaming as q2 default",
+      "N-wide PP-decode"
+    ],
+    "artifact": "research/inner-loops/results.json"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dec-d7",
+  "agent_id": "ralph-writing-pass",
+  "loop_instance_id": "ralph-paper-v1",
+  "topic": [
+    "forum.ontology",
+    "sched.policy"
+  ],
+  "ontology_types": [
+    "Decision"
+  ],
+  "confidence": "C4",
+  "parents": [],
+  "relations": [
+    {
+      "verb": "owns",
+      "target": "PAPER.md#10.7"
+    }
+  ],
+  "produced_at": "2026-08-14T00:00:00Z",
+  "body_type": "Decision",
+  "body": {
+    "id": "D7",
+    "statement": "Research plane cannot write Slices. PolicySnapshot compile is explicit.",
+    "rejects": [
+      "the agent edits the running cluster"
+    ]
+  }
+}
