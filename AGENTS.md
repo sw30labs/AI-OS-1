@@ -25,6 +25,10 @@ You are working in a research corpus. The paper is the source of truth.
 
 A third Loop type may join if it speaks `schemas/forum-post.schema.json` and subscribes to a Topic it did not author.
 
+## Diagrams
+
+README figures use the vendored `diagram-design` skill (`.grok/skills/diagram-design/`). Do not put new mermaid in `README.md`. Archive mermaid under `docs/diagrams/mermaid/` and redraw as HTML + PNG. `PAPER.md` keeps its mermaid blocks.
+
 ## Frozen interfaces
 
 `forum.post`, `confidence.rubric`, `affinity.graph`, `budget.vector`, `adapter.dwarfstar`. Signature changes go through `research/ledger.md` as CHANGE_REQUEST rows.

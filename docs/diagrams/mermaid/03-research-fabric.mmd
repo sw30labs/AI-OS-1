@@ -1,0 +1,33 @@
+flowchart LR
+  subgraph forum [Forum]
+    KG[Append-only knowledge graph]
+    Bus[Pub/sub by Topic]
+    Snap[Policy snapshots]
+  end
+
+  subgraph types [Core types]
+    H[Hypothesis]
+    E[Experiment]
+    O[Observation]
+    C[Claim]
+    D[Decision]
+    X[Challenge]
+  end
+
+  subgraph actors [Agents]
+    R[Ralph instance]
+    K[Auto-research worker]
+    S[Scheduler agent]
+    P[Placement agent]
+    I[RIL agent]
+    Hmn[Human]
+  end
+
+  R -->|proposes objective| KG
+  K -->|publishes Experiment plus Evidence| KG
+  S -->|subscribes_to sched.*| Bus
+  P -->|subscribes_to placement.*| Bus
+  I -->|publishes_to resource.obs.*| Bus
+  Hmn -->|challenges| X
+  KG --> types
+  Snap -->|ratified Decisions only| S

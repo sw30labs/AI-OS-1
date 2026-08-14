@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph control [Control plane - AI-OS-1]
+    Adm[Admit]
+    Bud[Budget vector]
+    Pol[Policy snapshot]
+    Hom[Phase-home table]
+    Col[Cache color table]
+  end
+
+  subgraph data [Data plane - DwarfStar]
+    Tok[Tokenizer and sampler on coordinator]
+    Pref[Prefill chunks]
+    Dec[Decode tokens]
+    KV[Per-slice KV]
+    Exp[Expert cache]
+    Hop[TCP WORK or TP partial sums]
+  end
+
+  subgraph fabric [CX7]
+    Lnk[200 Gbps]
+  end
+
+  Adm --> Bud
+  Bud --> Pol
+  Pol --> Hom
+  Hom -->|layer map expert ownership prefetch| Pref
+  Hom --> Dec
+  Pref --> Hop
+  Dec --> Hop
+  Hop --> Lnk
+  Pref --> KV
+  Dec --> KV
+  Pref --> Exp
+  Dec --> Exp
+  Col --> Exp

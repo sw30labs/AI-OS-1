@@ -1,0 +1,46 @@
+flowchart LR
+  subgraph humans [Humans]
+    Op[Operator]
+    Lab[Lab notebook]
+  end
+
+  subgraph aios [AI-OS-1]
+    API[Admit and Session API]
+    Sched[Predictive scheduler]
+    Place[Placement engine]
+    RIL[Resource intelligence]
+    Gov[Ontology governance]
+    Forum[Forum store plus bus]
+  end
+
+  subgraph engine [DwarfStar assemblies]
+    DS1[Spark A ds4]
+    DS2[Spark B ds4]
+    DSN[Spark N ds4]
+  end
+
+  subgraph loops [Loop instances]
+    Ralph[Ralph outer]
+    Auto[Auto-research inner]
+    Future[Future loop type]
+  end
+
+  Op --> API
+  Lab --> Forum
+  API --> Sched
+  Sched --> Place
+  Sched --> DS1
+  Sched --> DS2
+  Sched --> DSN
+  RIL --> DS1
+  RIL --> DS2
+  RIL --> DSN
+  RIL -->|Observations| Forum
+  Place -->|Plans plus Hypotheses| Forum
+  Sched -->|Decisions consumed| Forum
+  Ralph --> Forum
+  Auto --> Forum
+  Future --> Forum
+  Gov --> Forum
+  DS1 <--cx7--> DS2
+  DS2 <--cx7--> DSN

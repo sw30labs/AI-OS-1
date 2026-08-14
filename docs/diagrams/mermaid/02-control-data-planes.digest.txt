@@ -1,0 +1,58 @@
+# Mermaid IR — 02-control-data-planes.mmd
+
+1 diagram(s): [0] flowchart (15n/13e)
+
+## Diagram 0 — flowchart
+
+- source layout: none (Mermaid is layout-free); direction: TB
+- nodes: 15 total / 12 drawable / 3 containers, depth 1
+- edges: 13 (1 labeled, 0 dangling), cycle: False
+- shapes: {'rect': 12, 'container': 3}
+- type candidates: architecture
+- budget: nodes OVER (max 9), edges OVER (max 12)
+- hubs (focal candidates): Prefill chunks(4), Decode tokens(4), TCP WORK or TP partial sums(3), Phase\-home table(3), Expert cache(3)
+- entry points: Admit, Cache color table
+- terminals: Per\-slice KV, Expert cache, 200 Gbps
+- unconnected: Tokenizer and sampler on coordinator
+- collapsible groups (simplify here first):
+  - Data plane \- DwarfStar — 6 children: Tokenizer and sampler on coordinator, Prefill chunks, Decode tokens, Per\-slice KV, Expert cache, TCP WORK or TP partial sums
+  - Control plane \- AI\-OS\-1 — 5 children: Admit, Budget vector, Policy snapshot, Phase\-home table, Cache color table
+  - CX7 — 1 children: 200 Gbps
+
+### Nodes
+
+| id | label | shape | depth | parent | deg | fields |
+|---|---|---|---|---|---|---|
+| control | Control plane \- AI\-OS\-1 | container | 0 | - | 0/0 | - |
+| Adm | Admit | rect | 1 | control | 0/1 | - |
+| Bud | Budget vector | rect | 1 | control | 1/1 | - |
+| Pol | Policy snapshot | rect | 1 | control | 1/1 | - |
+| Hom | Phase\-home table | rect | 1 | control | 1/2 | - |
+| Col | Cache color table | rect | 1 | control | 0/1 | - |
+| data | Data plane \- DwarfStar | container | 0 | - | 0/0 | - |
+| Tok | Tokenizer and sampler on coordinator | rect | 1 | data | 0/0 | - |
+| Pref | Prefill chunks | rect | 1 | data | 1/3 | - |
+| Dec | Decode tokens | rect | 1 | data | 1/3 | - |
+| KV | Per\-slice KV | rect | 1 | data | 2/0 | - |
+| Exp | Expert cache | rect | 1 | data | 3/0 | - |
+| Hop | TCP WORK or TP partial sums | rect | 1 | data | 2/1 | - |
+| fabric | CX7 | container | 0 | - | 0/0 | - |
+| Lnk | 200 Gbps | rect | 1 | fabric | 1/0 | - |
+
+### Edges
+
+| source | target | label | style |
+|---|---|---|---|
+| Admit | Budget vector | - | solid arrow |
+| Budget vector | Policy snapshot | - | solid arrow |
+| Policy snapshot | Phase\-home table | - | solid arrow |
+| Phase\-home table | Prefill chunks | layer map expert ownership prefetch | solid arrow |
+| Phase\-home table | Decode tokens | - | solid arrow |
+| Prefill chunks | TCP WORK or TP partial sums | - | solid arrow |
+| Decode tokens | TCP WORK or TP partial sums | - | solid arrow |
+| TCP WORK or TP partial sums | 200 Gbps | - | solid arrow |
+| Prefill chunks | Per\-slice KV | - | solid arrow |
+| Decode tokens | Per\-slice KV | - | solid arrow |
+| Prefill chunks | Expert cache | - | solid arrow |
+| Decode tokens | Expert cache | - | solid arrow |
+| Cache color table | Expert cache | - | solid arrow |

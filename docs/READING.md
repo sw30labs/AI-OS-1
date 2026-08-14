@@ -9,7 +9,7 @@ The paper is one document. Do not treat the folders in this repo as a second pap
 | 1 | Abstract + thesis (top of `PAPER.md`) | The claim you will accept or Challenge |
 | 2 | §2 Problem, §2.1 non-problem, §2.2 fact table | Hardware and engine numbers, graded |
 | 3 | §4 Threats to the obvious design | Why "split layers in half" and "TP 50/50" are incomplete |
-| 4 | §5 Architecture (three mermaid diagrams) + §5.4 Why this is an OS | Session / Slice / Assembly |
+| 4 | README figures, then §5 Architecture + §5.4 Why this is an OS | Session / Slice / Assembly. Mermaid originals: `docs/diagrams/mermaid/` |
 | 5 | §7 Placement + §9 Budget vector | The two mechanisms that are not slogans |
 | 6 | §13 Key Decisions, §14 Open Questions | What is kept, what is still a fork |
 

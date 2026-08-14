@@ -19,6 +19,22 @@ This repository is a **research corpus**, not a runtime. The paper is the source
 
 Decode on CX7-connected Sparks is dominated by sequential activation hops if you pipeline-split a model that already fits, and by cold-expert traffic if you oversubscribe unified memory. AI-OS-1 sees phase, layer kind, and expert ids. It admits, places, and prefetches so decode does not pay DwarfStar pipeline-parallelism's tax. Memory bandwidth (273 GB/s per box) stays the remaining bound. Inter-box ConnectX-7 (200 Gbps) is first-order. On-die NVLink-C2C is not an inter-box link.
 
+## How it fits together
+
+Figures are [diagram-design](https://github.com/cathrynlavery/diagram-design) editorial HTML, snapshotted as PNG. Original mermaid from the paper is archived in [`docs/diagrams/mermaid/`](docs/diagrams/mermaid/). Open the HTML if you want the live SVG.
+
+![System context](docs/diagrams/png/01-system-context.png)
+
+*Operator to admit to scheduler. Forum is append-only. DwarfStar is the engine, not the OS.*
+
+![Control plane and data plane](docs/diagrams/png/02-control-data-planes.png)
+
+*Phase-home binds the session. Prefill and decode stay in DwarfStar. CX7 is a hop, not a default decode path.*
+
+![Research fabric](docs/diagrams/png/03-research-fabric.png)
+
+*The dashed lines are write-backs. The scheduler compiles a snapshot. It does not let a research loop write a live Slice.*
+
 ## Corpus map
 
 ```text
@@ -27,12 +43,14 @@ workitems.json           exclusive section ownership for the paper
 schemas/                 frozen interfaces (forum, budget, affinity, adapter)
 forum/                   append-only knowledge graph + index
 ontology/                Tier-0 core types and Tier-1 extensions
+docs/diagrams/           mermaid archive + editorial HTML + README PNGs
 research/
   critic/                independent rubric scores
   inner-loops/           pruned permutation keepers
   ledger.md              writing-process hypotheses (also in PAPER appendix)
 docs/READING.md          how to read the paper
 prompts/                 provenance of the writing brief
+.grok/skills/            vendored diagram-design skill
 ```
 
 There is no `src/` on purpose. Implementation starts only after Phase 0 measurements in the paper's lab plan.
@@ -72,4 +90,4 @@ See [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-Apache License 2.0. See [`LICENSE`](LICENSE).
+Apache License 2.0. See [`LICENSE`](LICENSE). The editorial diagram skill is MIT, Cathryn Lavery; see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).

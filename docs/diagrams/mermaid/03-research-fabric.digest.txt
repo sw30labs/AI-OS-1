@@ -1,0 +1,56 @@
+# Mermaid IR — 03-research-fabric.mmd
+
+1 diagram(s): [0] flowchart (18n/8e)
+
+## Diagram 0 — flowchart
+
+- source layout: none (Mermaid is layout-free); direction: LR
+- nodes: 18 total / 15 drawable / 3 containers, depth 1
+- edges: 8 (7 labeled, 0 dangling), cycle: False
+- shapes: {'rect': 15, 'container': 3}
+- type candidates: architecture
+- budget: nodes OVER (max 9), edges ok (max 12)
+- hubs (focal candidates): Append\-only knowledge graph(3), Pub/sub by Topic(3), Scheduler agent(2), Challenge(1), Policy snapshots(1)
+- entry points: Policy snapshots, Ralph instance, Auto\-research worker, Placement agent, RIL agent, Human
+- terminals: Pub/sub by Topic, Challenge
+- unconnected: Hypothesis, Experiment, Observation, Claim, Decision
+- collapsible groups (simplify here first):
+  - Core types — 6 children: Hypothesis, Experiment, Observation, Claim, Decision, Challenge
+  - Agents — 6 children: Ralph instance, Auto\-research worker, Scheduler agent, Placement agent, RIL agent, Human
+  - Forum — 3 children: Append\-only knowledge graph, Pub/sub by Topic, Policy snapshots
+
+### Nodes
+
+| id | label | shape | depth | parent | deg | fields |
+|---|---|---|---|---|---|---|
+| forum | Forum | container | 0 | - | 0/0 | - |
+| KG | Append\-only knowledge graph | rect | 1 | forum | 2/1 | - |
+| Bus | Pub/sub by Topic | rect | 1 | forum | 3/0 | - |
+| Snap | Policy snapshots | rect | 1 | forum | 0/1 | - |
+| types | Core types | container | 0 | - | 1/0 | - |
+| H | Hypothesis | rect | 1 | types | 0/0 | - |
+| E | Experiment | rect | 1 | types | 0/0 | - |
+| O | Observation | rect | 1 | types | 0/0 | - |
+| C | Claim | rect | 1 | types | 0/0 | - |
+| D | Decision | rect | 1 | types | 0/0 | - |
+| X | Challenge | rect | 1 | types | 1/0 | - |
+| actors | Agents | container | 0 | - | 0/0 | - |
+| R | Ralph instance | rect | 1 | actors | 0/1 | - |
+| K | Auto\-research worker | rect | 1 | actors | 0/1 | - |
+| S | Scheduler agent | rect | 1 | actors | 1/1 | - |
+| P | Placement agent | rect | 1 | actors | 0/1 | - |
+| I | RIL agent | rect | 1 | actors | 0/1 | - |
+| Hmn | Human | rect | 1 | actors | 0/1 | - |
+
+### Edges
+
+| source | target | label | style |
+|---|---|---|---|
+| Ralph instance | Append\-only knowledge graph | proposes objective | solid arrow |
+| Auto\-research worker | Append\-only knowledge graph | publishes Experiment plus Evidence | solid arrow |
+| Scheduler agent | Pub/sub by Topic | subscribes\_to sched\.\* | solid arrow |
+| Placement agent | Pub/sub by Topic | subscribes\_to placement\.\* | solid arrow |
+| RIL agent | Pub/sub by Topic | publishes\_to resource\.obs\.\* | solid arrow |
+| Human | Challenge | challenges | solid arrow |
+| Append\-only knowledge graph | Core types | - | solid arrow |
+| Policy snapshots | Scheduler agent | ratified Decisions only | solid arrow |
